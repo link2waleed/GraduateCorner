@@ -8,7 +8,7 @@ import type { BlogPost } from "@/lib/data/types"
 export function BlogCard({ post, featured = false }: { post: BlogPost; featured?: boolean }) {
   if (featured) {
     return (
-      <Card className="overflow-hidden transition-shadow hover:shadow-md">
+      <Card className="overflow-hidden transition-all duration-300 hover:shadow-xl hover:-translate-y-1">
         <div className="grid md:grid-cols-2">
           <div className="flex aspect-video items-center justify-center bg-secondary md:aspect-auto md:min-h-[280px]">
             <div className="flex flex-col items-center gap-2 text-muted-foreground">
@@ -41,7 +41,7 @@ export function BlogCard({ post, featured = false }: { post: BlogPost; featured?
   }
 
   return (
-    <Card className="flex flex-col overflow-hidden transition-shadow hover:shadow-md">
+    <Card className="flex flex-col overflow-hidden transition-all duration-300 hover:shadow-xl hover:-translate-y-1">
       <div className="flex aspect-video items-center justify-center bg-secondary">
         <BookIcon className="h-10 w-10 text-muted-foreground" />
       </div>

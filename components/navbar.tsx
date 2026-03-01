@@ -1,7 +1,7 @@
 "use client"
 
 import Link from "next/link"
-import { useState } from "react"
+import { useState, useEffect } from "react"
 import { usePathname } from "next/navigation"
 import { useAuth } from "@/lib/auth-context"
 import { Button } from "@/components/ui/button"
@@ -40,6 +40,13 @@ export function Navbar() {
   const { user, isLoggedIn, logout } = useAuth()
   const pathname = usePathname()
   const [open, setOpen] = useState(false)
+  const [scrolled, setScrolled] = useState(false)
+
+  useEffect(() => {
+    const handleScroll = () => setScrolled(window.scrollY > 0)
+    window.addEventListener("scroll", handleScroll, { passive: true })
+    return () => window.removeEventListener("scroll", handleScroll)
+  }, [])
 
   const isActive = (href: string) => {
     if (href === "/") return pathname === "/"
@@ -53,18 +60,32 @@ export function Navbar() {
     : "/login"
 
   return (
-    <header className="fixed top-0 left-0 right-0 z-50 w-full border-b border-slate-200/60 bg-[#FAFAFB] shadow-[0_1px_3px_0_rgba(0,0,0,0.02)]">
+    <header
+      className={`fixed top-0 left-0 right-0 z-50 w-full transition-all duration-200 ${
+        scrolled
+          ? "border-b border-slate-200/80 bg-[#FAFAFB] shadow-md"
+          : "border-b border-slate-200/40 bg-[#FAFAFB] shadow-[0_1px_3px_0_rgba(0,0,0,0.702)]"
+      }`}
+    >
       <div className="mx-auto max-w-7xl px-4 lg:px-8">
-        <div className="flex h-16 items-center justify-between gap-4">
+        <div className={`flex items-center justify-between gap-4 transition-all duration-200 ${
+          scrolled ? "h-16" : "h-20"
+        }`}>
           {/* Logo */}
           <Link
             href="/"
             className="group flex shrink-0 items-center gap-2.5 transition-opacity duration-200 hover:opacity-80"
           >
-            <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-primary shadow-sm">
-              <GraduationCap className="h-4.5 w-4.5 text-primary-foreground" />
+            <div className={`flex items-center justify-center rounded-lg bg-primary shadow-sm transition-all duration-200 ${
+              scrolled ? "h-7 w-7" : "h-8 w-8"
+            }`}>
+              <GraduationCap className={`text-primary-foreground transition-all duration-200 ${
+                scrolled ? "h-4 w-4" : "h-4.5 w-4.5"
+              }`} />
             </div>
-            <span className="text-[15px] font-semibold tracking-tight text-foreground">
+            <span className={`font-semibold tracking-tight text-foreground transition-all duration-200 ${
+              scrolled ? "text-[15px]" : "text-[17px]"
+            }`}>
               Graduate Corner
             </span>
           </Link>
@@ -123,7 +144,7 @@ export function Navbar() {
                     <Button
                       variant="ghost"
                       size="sm"
-                      className="h-8 rounded-lg text-[13px] font-medium text-muted-foreground hover:text-foreground"
+                      className="h-8 rounded-lg text-[13px] font-medium text-muted-foreground transition-all duration-200 hover:bg-secondary hover:text-foreground active:bg-secondary/80"
                     >
                       Log In
                     </Button>

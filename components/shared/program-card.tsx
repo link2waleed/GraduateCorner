@@ -7,7 +7,7 @@ import type { TraineeProgram } from "@/lib/data/types"
 
 export function ProgramCard({ program }: { program: TraineeProgram }) {
   return (
-    <Card className="flex flex-col transition-shadow hover:shadow-md">
+    <Card className="flex flex-col transition-all duration-300 hover:shadow-xl hover:-translate-y-1">
       <CardHeader className="pb-3">
         <div className="mb-1 flex items-center gap-2">
           <Badge className="bg-accent text-accent-foreground hover:bg-accent/90">

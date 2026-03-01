@@ -9,7 +9,7 @@ export function ThesisCard({ thesis }: { thesis: Thesis }) {
   const isPhD = thesis.type === "phd"
 
   return (
-    <Card className={`flex flex-col transition-shadow hover:shadow-md ${
+    <Card className={`flex flex-col transition-all duration-300 hover:shadow-xl hover:-translate-y-1 ${
       isPhD ? "ring-1 ring-accent/15" : ""
     }`}>
       <CardHeader className="pb-3">

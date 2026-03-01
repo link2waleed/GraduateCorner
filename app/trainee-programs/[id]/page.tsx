@@ -56,10 +56,12 @@ export default function ProgramDetailPage({ params }: { params: Promise<{ id: st
           >
             <ArrowLeft className="h-4 w-4" /> Back to Programs
           </Link>
-          <div className="mb-3 flex flex-wrap items-center gap-2">
-            <Badge className="bg-accent text-accent-foreground">Trainee Program</Badge>
-          </div>
-          <h1 className="mb-4 text-balance text-3xl font-bold lg:text-4xl">{program.title}</h1>
+          <h1 className="mb-4 flex flex-wrap items-center gap-3 text-balance text-3xl font-bold lg:text-4xl">
+            {program.title}
+            <Badge className="bg-accent text-accent-foreground hover:bg-accent/90 px-2.5 py-1 text-xs font-semibold lg:text-sm">
+              Trainee Program
+            </Badge>
+          </h1>
           <div className="flex flex-wrap items-center gap-4 text-sm text-primary-foreground/80">
             <span className="flex items-center gap-1.5">
               <Building2 className="h-4 w-4" /> {program.company}

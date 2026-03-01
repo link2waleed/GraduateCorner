@@ -69,7 +69,7 @@ export function Footer() {
           <div className="lg:col-span-5">
             <Link href="/" className="inline-flex items-center gap-2.5 transition-opacity hover:opacity-80">
               <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-accent/20">
-                <GraduationCap className="h-[18px] w-[18px] text-primary-foreground" />
+                <GraduationCap className="h-[18px] w-[18px] text-accent" />
               </div>
               <span className="text-[17px] font-bold tracking-tight text-primary-foreground">
                 Graduate Corner

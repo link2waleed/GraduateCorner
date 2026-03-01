@@ -110,7 +110,7 @@ export function GlobalSearchCommand() {
                 onSelect={() => runCommand(() => router.push(page.href))}
                 className="gap-3"
               >
-                <page.icon className="h-4 w-4 text-muted-foreground" />
+                <page.icon className="h-4 w-4 text-foreground/60" />
                 <span>{page.name}</span>
               </CommandItem>
             ))}
@@ -129,10 +129,10 @@ export function GlobalSearchCommand() {
                 }
                 className="gap-3"
               >
-                <FileText className="h-4 w-4 shrink-0 text-muted-foreground" />
+                <FileText className="h-4 w-4 shrink-0 text-foreground/60" />
                 <div className="flex flex-col gap-0.5 overflow-hidden">
                   <span className="truncate text-sm">{thesis.title}</span>
-                  <span className="truncate text-xs text-muted-foreground">
+                  <span className="truncate text-xs text-foreground/60">
                     {thesis.organization} · {thesis.type.toUpperCase()} · {thesis.subject}
                   </span>
                 </div>
@@ -163,10 +163,10 @@ export function GlobalSearchCommand() {
                 }
                 className="gap-3"
               >
-                <Briefcase className="h-4 w-4 shrink-0 text-muted-foreground" />
+                <Briefcase className="h-4 w-4 shrink-0 text-foreground/60" />
                 <div className="flex flex-col gap-0.5 overflow-hidden">
                   <span className="truncate text-sm">{program.title}</span>
-                  <span className="truncate text-xs text-muted-foreground">
+                  <span className="truncate text-xs text-foreground/60">
                     {program.company} · {program.field} · {program.location}
                   </span>
                 </div>
@@ -199,10 +199,10 @@ export function GlobalSearchCommand() {
                 }
                 className="gap-3"
               >
-                <Newspaper className="h-4 w-4 shrink-0 text-muted-foreground" />
+                <Newspaper className="h-4 w-4 shrink-0 text-foreground/60" />
                 <div className="flex flex-col gap-0.5 overflow-hidden">
                   <span className="truncate text-sm">{post.title}</span>
-                  <span className="truncate text-xs text-muted-foreground">
+                  <span className="truncate text-xs text-foreground/60">
                     {post.author} · {post.category} · {post.readTime}
                   </span>
                 </div>

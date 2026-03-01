@@ -54,12 +54,13 @@ export default function ThesisDetailPage({ params }: { params: Promise<{ id: str
           >
             <ArrowLeft className="h-4 w-4" /> Back to Theses
           </Link>
-          <h1 className="mb-4 text-balance text-3xl font-bold lg:text-4xl">{thesis.title}</h1>
+          <h1 className="mb-4 flex flex-wrap items-center gap-3 text-balance text-3xl font-bold lg:text-4xl">
+            {thesis.title}
+            <Badge className="bg-primary-foreground/20 text-primary-foreground px-2.5 py-1 text-sm font-semibold ring-1 ring-primary-foreground/40">
+              {thesis.type === "phd" ? "PhD" : "Master's"}
+            </Badge>
+          </h1>
           <div className="flex flex-wrap items-center gap-4 text-sm text-primary-foreground/80">
-            <span className="flex items-center gap-1.5">
-              <BookOpen className="h-4 w-4" />
-              {thesis.type === "phd" ? "PhD Level" : "Master Level"}
-            </span>
             <span className="flex items-center gap-1.5">
               {thesis.organizationType === "university" ? (
                 <GraduationCap className="h-4 w-4" />
