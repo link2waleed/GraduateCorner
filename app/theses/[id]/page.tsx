@@ -1,0 +1,206 @@
+"use client"
+
+import { use } from "react"
+import Link from "next/link"
+import { PublicLayout } from "@/components/layout/public-layout"
+import { ThesisCard } from "@/components/shared/thesis-card"
+import { Button } from "@/components/ui/button"
+import { Badge } from "@/components/ui/badge"
+import { Card, CardContent } from "@/components/ui/card"
+import { Separator } from "@/components/ui/separator"
+import { theses } from "@/lib/data/theses"
+import {
+  ArrowLeft,
+  MapPin,
+  Calendar,
+  Building2,
+  GraduationCap,
+  ExternalLink,
+  Clock,
+  BookOpen,
+} from "lucide-react"
+
+export default function ThesisDetailPage({ params }: { params: Promise<{ id: string }> }) {
+  const { id } = use(params)
+  const thesis = theses.find((t) => t.id === id)
+
+  if (!thesis) {
+    return (
+      <PublicLayout>
+        <div className="flex min-h-[50vh] flex-col items-center justify-center px-4">
+          <h1 className="mb-4 text-2xl font-bold text-foreground">Thesis Not Found</h1>
+          <p className="mb-6 text-muted-foreground">The thesis you are looking for does not exist.</p>
+          <Link href="/theses">
+            <Button variant="outline" className="gap-2">
+              <ArrowLeft className="h-4 w-4" /> Back to Theses
+            </Button>
+          </Link>
+        </div>
+      </PublicLayout>
+    )
+  }
+
+  const relatedTheses = theses
+    .filter((t) => t.id !== thesis.id && t.status === "approved" && t.subject === thesis.subject)
+    .slice(0, 2)
+
+  return (
+    <PublicLayout>
+      <section className="border-b border-border bg-primary px-4 py-10 text-primary-foreground lg:py-14">
+        <div className="mx-auto max-w-7xl">
+          <Link
+            href="/theses"
+            className="mb-4 inline-flex items-center gap-2 text-sm text-primary-foreground/70 transition-colors hover:text-primary-foreground"
+          >
+            <ArrowLeft className="h-4 w-4" /> Back to Theses
+          </Link>
+          <h1 className="mb-4 text-balance text-3xl font-bold lg:text-4xl">{thesis.title}</h1>
+          <div className="flex flex-wrap items-center gap-4 text-sm text-primary-foreground/80">
+            <span className="flex items-center gap-1.5">
+              <BookOpen className="h-4 w-4" />
+              {thesis.type === "phd" ? "PhD Level" : "Master Level"}
+            </span>
+            <span className="flex items-center gap-1.5">
+              {thesis.organizationType === "university" ? (
+                <GraduationCap className="h-4 w-4" />
+              ) : (
+                <Building2 className="h-4 w-4" />
+              )}
+              {thesis.organization}
+              {thesis.postedBy === "admin" && (
+                <span className="text-primary-foreground/40">· by Graduate Corner</span>
+              )}
+            </span>
+            <span className="flex items-center gap-1.5">
+              <MapPin className="h-4 w-4" /> {thesis.location}
+            </span>
+            <span className="flex items-center gap-1.5">
+              <Calendar className="h-4 w-4" /> Deadline:{" "}
+              {new Date(thesis.deadline).toLocaleDateString("en-GB", {
+                day: "numeric",
+                month: "long",
+                year: "numeric",
+              })}
+            </span>
+          </div>
+        </div>
+      </section>
+
+      <section className="px-4 py-10 lg:py-14">
+        <div className="mx-auto max-w-7xl">
+          <div className="flex flex-col gap-8 lg:flex-row">
+            <div className="flex-1">
+              <Card>
+                <CardContent className="p-6 lg:p-8">
+                  <h2 className="mb-4 text-xl font-semibold text-foreground">Description</h2>
+                  <div className="prose prose-sm max-w-none text-muted-foreground">
+                    {thesis.description.split("\n").map((paragraph, i) => (
+                      <p key={i} className="mb-4 leading-relaxed">
+                        {paragraph}
+                      </p>
+                    ))}
+                  </div>
+
+                  <Separator className="my-6" />
+
+                  <h2 className="mb-4 text-xl font-semibold text-foreground">Details</h2>
+                  <div className="grid gap-4 sm:grid-cols-2">
+                    <div className="flex items-start gap-3">
+                      <BookOpen className="mt-0.5 h-5 w-5 shrink-0 text-primary" />
+                      <div>
+                        <p className="text-sm font-medium text-foreground">Subject Area</p>
+                        <p className="text-sm text-muted-foreground">{thesis.subject}</p>
+                      </div>
+                    </div>
+                    <div className="flex items-start gap-3">
+                      <GraduationCap className="mt-0.5 h-5 w-5 shrink-0 text-primary" />
+                      <div>
+                        <p className="text-sm font-medium text-foreground">Thesis Type</p>
+                        <p className="text-sm text-muted-foreground">
+                          {thesis.type === "phd" ? "PhD / Doctoral" : "Master"}
+                        </p>
+                      </div>
+                    </div>
+                    <div className="flex items-start gap-3">
+                      <MapPin className="mt-0.5 h-5 w-5 shrink-0 text-primary" />
+                      <div>
+                        <p className="text-sm font-medium text-foreground">Location</p>
+                        <p className="text-sm text-muted-foreground">{thesis.location}</p>
+                      </div>
+                    </div>
+                    <div className="flex items-start gap-3">
+                      <Clock className="mt-0.5 h-5 w-5 shrink-0 text-primary" />
+                      <div>
+                        <p className="text-sm font-medium text-foreground">Posted</p>
+                        <p className="text-sm text-muted-foreground">
+                          {new Date(thesis.createdAt).toLocaleDateString("en-GB", {
+                            day: "numeric",
+                            month: "long",
+                            year: "numeric",
+                          })}
+                        </p>
+                      </div>
+                    </div>
+                  </div>
+                </CardContent>
+              </Card>
+            </div>
+
+            {/* Sidebar */}
+            <aside className="w-full shrink-0 lg:w-80">
+              <div className="flex flex-col gap-6">
+                <Card>
+                  <CardContent className="p-6">
+                    <h3 className="mb-4 font-semibold text-foreground">Apply Now</h3>
+                    <p className="mb-4 text-sm text-muted-foreground">
+                      Applications for this position are handled by{" "}
+                      <span className="font-medium text-foreground">{thesis.organization}</span>.
+                    </p>
+                    <a href={thesis.externalUrl} target="_blank" rel="noopener noreferrer">
+                      <Button className="w-full gap-2">
+                        Apply at {thesis.organizationType === "university" ? "University" : "Company"} Website
+                        <ExternalLink className="h-4 w-4" />
+                      </Button>
+                    </a>
+                  </CardContent>
+                </Card>
+
+                <Card>
+                  <CardContent className="p-6">
+                    <h3 className="mb-3 font-semibold text-foreground">
+                      About {thesis.organization}
+                    </h3>
+                    <div className="flex items-center gap-2 text-sm text-muted-foreground">
+                      {thesis.organizationType === "university" ? (
+                        <GraduationCap className="h-4 w-4 text-primary" />
+                      ) : (
+                        <Building2 className="h-4 w-4 text-primary" />
+                      )}
+                      <span className="capitalize">{thesis.organizationType}</span>
+                    </div>
+                    <div className="mt-2 flex items-center gap-2 text-sm text-muted-foreground">
+                      <MapPin className="h-4 w-4 text-primary" />
+                      <span>{thesis.location}</span>
+                    </div>
+                  </CardContent>
+                </Card>
+              </div>
+            </aside>
+          </div>
+
+          {/* Related Theses */}
+          {relatedTheses.length > 0 && (
+            <div className="mt-12">
+              <h2 className="mb-6 text-xl font-semibold text-foreground">Related Theses</h2>
+              <div className="grid gap-6 md:grid-cols-2">
+                {relatedTheses.map((t) => (
+                  <ThesisCard key={t.id} thesis={t} />
+                ))}
+              </div>
+            </div>
+          )}
+        </div>
+      </section>
+    </PublicLayout>
+  )
+}
