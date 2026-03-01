@@ -53,9 +53,8 @@ const allSubjects = [
   "Urban Planning",
 ]
 
-export default function ThesesPage() {
+export default function MasterThesisPage() {
   const [search, setSearch] = useState("")
-  const [typeFilter, setTypeFilter] = useState<"master" | "phd">("master")
   const [showFilters, setShowFilters] = useState(false)
   const [filters, setFilters] = useState<Record<string, string[]>>({
     field: [],
@@ -82,25 +81,23 @@ export default function ThesesPage() {
     0
   )
 
-  /* All approved theses (for computing counts) */
+  /* All approved master theses */
   const approved = useMemo(
-    () => theses.filter((t) => t.status === "approved"),
+    () => theses.filter((t) => t.status === "approved" && t.type === "master"),
     []
   )
 
-  /* Build filter sections with counts based on current type */
+  /* Build filter sections with counts */
   const filterSections: FilterSection[] = useMemo(() => {
-    const typeFiltered = approved.filter((t) => t.type === typeFilter)
-
     /* Field counts */
     const fieldCounts: Record<string, number> = {}
-    typeFiltered.forEach((t) => {
+    approved.forEach((t) => {
       fieldCounts[t.subject] = (fieldCounts[t.subject] || 0) + 1
     })
 
     /* Location tree from data */
     const locTree: Record<string, Record<string, number>> = {}
-    typeFiltered.forEach((t) => {
+    approved.forEach((t) => {
       const parts = t.location.split(", ")
       const country = parts[parts.length - 1]
       const city = parts.slice(0, -1).join(", ") || parts[0]
@@ -152,7 +149,7 @@ export default function ThesesPage() {
 
     /* Compensation counts */
     const compCounts: Record<string, number> = {}
-    typeFiltered.forEach((t) => {
+    approved.forEach((t) => {
       compCounts[t.compensation] = (compCounts[t.compensation] || 0) + 1
     })
 
@@ -194,7 +191,7 @@ export default function ThesesPage() {
         ],
       },
     ]
-  }, [approved, typeFilter])
+  }, [approved])
 
   /* Filtered results */
   const filtered = useMemo(() => {
@@ -211,7 +208,6 @@ export default function ThesesPage() {
         }
         return true
       })
-      .filter((t) => t.type === typeFilter)
       .filter((t) => {
         if (filters.field.length === 0) return true
         return filters.field.includes(t.subject)
@@ -231,16 +227,16 @@ export default function ThesesPage() {
         if (filters.compensation.length === 0) return true
         return filters.compensation.includes(t.compensation)
       })
-  }, [approved, search, typeFilter, filters])
+  }, [approved, search, filters])
 
   return (
     <PublicLayout>
       {/* Hero */}
       <section className="border-b border-border bg-primary px-4 py-12 text-primary-foreground lg:py-16">
         <div className="mx-auto max-w-7xl">
-          <h1 className="mb-3 text-3xl font-bold lg:text-4xl">Browse Theses</h1>
+          <h1 className="mb-3 text-3xl font-bold lg:text-4xl">Master's Theses Positions</h1>
           <p className="mb-6 text-lg text-primary-foreground/80">
-            Find master and PhD thesis positions from universities and companies worldwide
+            Find master thesis opportunities from universities and companies worldwide
           </p>
           <div className="flex items-center gap-2">
             <div className="flex flex-1 items-center gap-2 rounded-lg bg-card px-4 py-2.5">
@@ -274,25 +270,6 @@ export default function ThesesPage() {
 
       <section className="px-4 py-8 lg:py-12">
         <div className="mx-auto max-w-7xl">
-          {/* Type toggle */}
-          <div className="mb-6 flex justify-center">
-            <div className="inline-flex items-center rounded-md border border-border bg-muted/50 p-[3px]">
-              {(["master", "phd"] as const).map((type) => (
-                <button
-                  key={type}
-                  onClick={() => setTypeFilter(type)}
-                  className={`relative rounded-[5px] px-5 py-2 text-[13px] font-medium transition-all duration-200 ${
-                    typeFilter === type
-                      ? "bg-primary text-primary-foreground shadow-sm"
-                      : "text-muted-foreground hover:text-foreground"
-                  }`}
-                >
-                  {type === "phd" ? "PhD Thesis" : "Master Thesis"}
-                </button>
-              ))}
-            </div>
-          </div>
-
           {/* Results summary */}
           <div className="mb-6 flex flex-wrap items-center justify-between gap-3">
             <p className="text-sm text-muted-foreground">
@@ -300,7 +277,7 @@ export default function ThesesPage() {
               <span className="font-semibold text-foreground">
                 {filtered.length}
               </span>{" "}
-              {filtered.length === 1 ? "thesis" : "theses"}
+              {filtered.length === 1 ? "position" : "positions"}
             </p>
             {activeFilterCount > 0 && (
               <div className="flex flex-wrap items-center gap-1.5">
@@ -351,7 +328,7 @@ export default function ThesesPage() {
                 <div className="flex flex-col items-center justify-center rounded-xl border border-dashed border-border py-20 text-center">
                   <Search className="mb-4 h-12 w-12 text-muted-foreground/40" />
                   <h3 className="mb-2 text-lg font-semibold text-foreground">
-                    No theses found
+                    No positions found
                   </h3>
                   <p className="mb-4 text-sm text-muted-foreground">
                     Try adjusting your filters or search terms

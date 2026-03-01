@@ -3,6 +3,13 @@
 import { useState } from "react"
 import { Card, CardContent } from "@/components/ui/card"
 import { Badge } from "@/components/ui/badge"
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@/components/ui/select"
 import { users } from "@/lib/data/users"
 import {
   Users,
@@ -45,19 +52,41 @@ export default function AdminUsersPage() {
   return (
     <div className="mx-auto max-w-4xl">
       <div className="mb-6">
-        <h1 className="text-xl font-bold text-foreground">Registered Users</h1>
+        <h1 className="text-lg font-bold text-foreground sm:text-xl">Registered Users</h1>
         <p className="text-sm text-muted-foreground">
           All registered students, universities, and companies
         </p>
       </div>
 
-      {/* Filter Tabs */}
-      <div className="mb-6 flex gap-1 rounded-lg border border-border bg-muted/30 p-1">
+      {/* Mobile: Select dropdown */}
+      <div className="mb-6 sm:hidden">
+        <Select value={activeTab} onValueChange={(v) => setActiveTab(v as FilterTab)}>
+          <SelectTrigger className="w-full">
+            <SelectValue />
+          </SelectTrigger>
+          <SelectContent>
+            {tabs.map((tab) => (
+              <SelectItem key={tab.key} value={tab.key}>
+                <span className="flex items-center gap-2">
+                  <tab.icon className="h-3.5 w-3.5 text-foreground" />
+                  {tab.label}
+                  <span className="rounded-full bg-muted px-1.5 py-0.5 text-[10px] font-semibold text-muted-foreground">
+                    {counts[tab.key]}
+                  </span>
+                </span>
+              </SelectItem>
+            ))}
+          </SelectContent>
+        </Select>
+      </div>
+
+      {/* Desktop: Inline tabs */}
+      <div className="mb-6 hidden gap-1 rounded-lg border border-border bg-muted/30 p-1 sm:flex">
         {tabs.map((tab) => (
           <button
             key={tab.key}
             onClick={() => setActiveTab(tab.key)}
-            className={`flex items-center gap-1.5 rounded-md px-3 py-1.5 text-xs font-medium transition-colors ${
+            className={`flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-md px-3 py-1.5 text-xs font-medium transition-colors ${
               activeTab === tab.key
                 ? "bg-card text-foreground shadow-sm"
                 : "text-muted-foreground hover:text-foreground"
@@ -84,16 +113,16 @@ export default function AdminUsersPage() {
           const config = roleConfig[u.type as keyof typeof roleConfig]
           return (
             <Card key={u.id} className="transition-colors hover:bg-secondary/30">
-              <CardContent className="p-5">
+              <CardContent className="p-4">
                 <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-                  <div className="flex items-center gap-3">
-                    <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-primary text-sm font-bold text-primary-foreground">
+                  <div className="flex min-w-0 items-center gap-3">
+                    <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-primary text-xs font-bold text-primary-foreground sm:h-10 sm:w-10 sm:text-sm">
                       {u.organization
                         ? u.organization.split(" ").map((n) => n[0]).join("").slice(0, 2)
                         : u.name.charAt(0)}
                     </div>
                     <div className="min-w-0">
-                      <p className="text-sm font-semibold text-foreground">
+                      <p className="truncate text-sm font-semibold text-foreground">
                         {u.organization || u.name}
                       </p>
                       {u.bio && (
@@ -102,11 +131,11 @@ export default function AdminUsersPage() {
                         </p>
                       )}
                       <div className="mt-1.5 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-muted-foreground">
-                        <span className="flex items-center gap-1">
-                          <Mail className="h-3 w-3" />
-                          {u.email}
+                        <span className="flex min-w-0 items-center gap-1">
+                          <Mail className="h-3 w-3 shrink-0" />
+                          <span className="truncate">{u.email}</span>
                         </span>
-                        <span className="flex items-center gap-1">
+                        <span className="flex shrink-0 items-center gap-1">
                           <CalendarDays className="h-3 w-3" />
                           Joined{" "}
                           {new Date(u.createdAt).toLocaleDateString("en-GB", {
@@ -119,7 +148,7 @@ export default function AdminUsersPage() {
                   </div>
                   <Badge
                     variant="secondary"
-                    className={`shrink-0 text-[10px] ${config?.color || ""}`}
+                    className={`self-start shrink-0 text-[10px] sm:self-auto ${config?.color || ""}`}
                   >
                     {config?.label || u.type}
                   </Badge>

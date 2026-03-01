@@ -59,7 +59,7 @@ export default function NewThesisPage() {
           <ArrowLeft className="h-3 w-3" />
           Back to My Theses
         </Link>
-        <h1 className="text-xl font-bold text-foreground">Post a Thesis</h1>
+        <h1 className="text-lg font-bold text-foreground sm:text-xl">Post a Thesis</h1>
         <p className="text-sm text-muted-foreground">
           Create a new thesis position for students to discover
         </p>
@@ -81,7 +81,7 @@ export default function NewThesisPage() {
       {/* Form */}
       <form onSubmit={handleSubmit}>
         <Card>
-          <CardContent className="flex flex-col gap-5 p-6">
+          <CardContent className="flex flex-col gap-5 p-4 sm:p-6">
             {/* Title */}
             <div className="flex flex-col gap-2">
               <Label htmlFor="title" className="text-sm font-medium">

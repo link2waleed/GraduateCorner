@@ -128,7 +128,7 @@ export default function CompanyDashboard() {
       </div>
 
       {/* Quick Actions + Recent Programs */}
-      <div className="grid gap-6 lg:grid-cols-5">
+      <div className="grid gap-4 lg:grid-cols-5 lg:gap-6">
         {/* Quick Actions */}
         <div className="flex flex-col gap-3 lg:col-span-2">
           <h2 className="text-sm font-semibold text-foreground">Quick Actions</h2>

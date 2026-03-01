@@ -30,9 +30,9 @@ export default function ThesisDetailPage({ params }: { params: Promise<{ id: str
         <div className="flex min-h-[50vh] flex-col items-center justify-center px-4">
           <h1 className="mb-4 text-2xl font-bold text-foreground">Thesis Not Found</h1>
           <p className="mb-6 text-muted-foreground">The thesis you are looking for does not exist.</p>
-          <Link href="/theses">
+          <Link href="/master-thesis">
             <Button variant="outline" className="gap-2">
-              <ArrowLeft className="h-4 w-4" /> Back to Theses
+              <ArrowLeft className="h-4 w-4" /> Back to Browse
             </Button>
           </Link>
         </div>
@@ -44,15 +44,18 @@ export default function ThesisDetailPage({ params }: { params: Promise<{ id: str
     .filter((t) => t.id !== thesis.id && t.status === "approved" && t.subject === thesis.subject)
     .slice(0, 2)
 
+  const backLink = thesis.type === "phd" ? "/phd-positions" : "/master-thesis"
+  const backText = thesis.type === "phd" ? "Back to PhD Positions" : "Back to Master's Theses"
+
   return (
     <PublicLayout>
       <section className="border-b border-border bg-primary px-4 py-10 text-primary-foreground lg:py-14">
         <div className="mx-auto max-w-7xl">
           <Link
-            href="/theses"
+            href={backLink}
             className="mb-4 inline-flex items-center gap-2 text-sm text-primary-foreground/70 transition-colors hover:text-primary-foreground"
           >
-            <ArrowLeft className="h-4 w-4" /> Back to Theses
+            <ArrowLeft className="h-4 w-4" /> {backText}
           </Link>
           <h1 className="mb-4 flex flex-wrap items-center gap-3 text-balance text-3xl font-bold lg:text-4xl">
             {thesis.title}

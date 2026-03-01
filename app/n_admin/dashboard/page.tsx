@@ -42,8 +42,8 @@ export default function AdminOverviewPage() {
 
   return (
     <div className="mx-auto max-w-6xl">
-      <div className="mb-8">
-        <h1 className="text-xl font-bold text-foreground">Admin Overview</h1>
+      <div className="mb-6 sm:mb-8">
+        <h1 className="text-lg font-bold text-foreground sm:text-xl">Admin Overview</h1>
         <p className="text-sm text-muted-foreground">
           Platform statistics and pending actions at a glance
         </p>
@@ -51,7 +51,7 @@ export default function AdminOverviewPage() {
 
       {/* Pending Alert */}
       {totalPending > 0 && (
-        <div className="mb-6 flex items-center gap-3 rounded-lg border border-amber-200/60 bg-amber-50/50 p-4 dark:border-amber-900/30 dark:bg-amber-950/20">
+        <div className="mb-6 flex flex-col gap-3 rounded-lg border border-amber-200/60 bg-amber-50/50 p-4 sm:flex-row sm:items-center dark:border-amber-900/30 dark:bg-amber-950/20">
           <Clock className="h-5 w-5 shrink-0 text-amber-600" />
           <div className="flex-1">
             <p className="text-sm font-medium text-foreground">
@@ -70,7 +70,7 @@ export default function AdminOverviewPage() {
       )}
 
       {/* Stats Grid */}
-      <div className="mb-8 grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-5">
+      <div className="mb-6 grid grid-cols-2 gap-3 sm:mb-8 sm:grid-cols-3 sm:gap-4 lg:grid-cols-5">
         <Link href="/n_admin/dashboard/users">
           <Card className="cursor-pointer transition-colors hover:bg-secondary/30">
             <CardContent className="flex flex-col items-center p-4 text-center">
@@ -129,7 +129,7 @@ export default function AdminOverviewPage() {
       </div>
 
       {/* Two-column breakdown */}
-      <div className="grid gap-6 lg:grid-cols-2">
+      <div className="grid gap-4 lg:grid-cols-2 lg:gap-6">
         {/* Users Breakdown */}
         <div>
           <div className="mb-3 flex items-center justify-between">

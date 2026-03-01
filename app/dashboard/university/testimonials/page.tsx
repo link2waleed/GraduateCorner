@@ -103,7 +103,7 @@ export default function UniversityTestimonialsPage() {
       {/* Header */}
       <div className="mb-6 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
         <div>
-          <h1 className="text-xl font-bold text-foreground">My Feedback</h1>
+          <h1 className="text-lg font-bold text-foreground sm:text-xl">My Feedback</h1>
           <p className="text-sm text-muted-foreground">
             Share your experience with Graduate Corner
           </p>
@@ -134,8 +134,8 @@ export default function UniversityTestimonialsPage() {
 
       {/* Write / Edit Form */}
       {showForm && (
-        <Card className="mb-8">
-          <CardContent className="p-6">
+        <Card className="mb-6 sm:mb-8">
+          <CardContent className="p-4 sm:p-6">
             <div className="mb-5 flex items-center justify-between">
               <h2 className="text-sm font-semibold text-foreground">
                 {isEditing
@@ -210,7 +210,7 @@ export default function UniversityTestimonialsPage() {
                   {content.length}/600
                 </span>
               </div>
-              <div className="flex items-center gap-3">
+              <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:gap-3">
                 <Button type="submit" className="gap-1.5">
                   <Send className="h-3.5 w-3.5" />
                   {isEditing ? "Update & Resubmit" : "Submit for Review"}
@@ -244,7 +244,7 @@ export default function UniversityTestimonialsPage() {
             </span>
           </div>
           <Card className="border-emerald-200/50 bg-emerald-50/20 dark:border-emerald-900/20 dark:bg-emerald-950/10">
-            <CardContent className="p-5">
+            <CardContent className="p-4">
               <div className="mb-3 flex items-center gap-2">
                 <div className="flex items-center gap-0.5">
                   {Array.from({ length: 5 }).map((_, i) => (
@@ -299,7 +299,7 @@ export default function UniversityTestimonialsPage() {
             <h2 className="text-sm font-semibold text-foreground">Waiting for Approval</h2>
           </div>
           <Card className="border-amber-200/50 bg-amber-50/20 dark:border-amber-900/20 dark:bg-amber-950/10">
-            <CardContent className="p-5">
+            <CardContent className="p-4">
               <div className="mb-3 flex items-center gap-2">
                 <div className="flex items-center gap-0.5">
                   {Array.from({ length: 5 }).map((_, i) => (
@@ -350,7 +350,7 @@ export default function UniversityTestimonialsPage() {
       {/* Empty State */}
       {!hasAnyTestimonial && !showForm && (
         <Card>
-          <CardContent className="flex flex-col items-center justify-center py-16 text-center">
+          <CardContent className="flex flex-col items-center justify-center py-10 text-center sm:py-16">
             <MessageSquare className="mb-3 h-12 w-12 text-muted-foreground/30" />
             <h3 className="mb-1 text-base font-semibold text-foreground">No feedback yet</h3>
             <p className="mb-5 max-w-sm text-sm text-muted-foreground">

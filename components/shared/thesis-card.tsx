@@ -22,7 +22,7 @@ export function ThesisCard({ thesis }: { thesis: Thesis }) {
                 : "bg-primary/8 text-primary ring-1 ring-primary/15"
             }`}>
               <BookOpen className="h-3 w-3" />
-              {isPhD ? "PhD Thesis" : "Master Thesis"}
+              {isPhD ? "PhD Position" : "Master's Thesis"}
             </span>
           </div>
 

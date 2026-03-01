@@ -46,7 +46,7 @@ export default function UniversityDashboard() {
     : "Recently"
 
   return (
-    <div className="mx-auto max-w-5xl">
+    <div className="mx-auto max-w-5xl overflow-hidden">
       {/* Profile Section */}
       <Card className="mb-8">
         <CardContent className="p-6">
@@ -56,17 +56,17 @@ export default function UniversityDashboard() {
                 {user?.organization?.split(" ").map((n) => n[0]).join("").slice(0, 2) || user?.name?.charAt(0) || "U"}
               </AvatarFallback>
             </Avatar>
-            <div className="flex-1">
-              <h1 className="text-lg font-bold text-foreground">
+            <div className="min-w-0 flex-1">
+              <h1 className="truncate text-lg font-bold text-foreground">
                 {user?.organization || user?.name || "University"}
               </h1>
               {user?.bio && (
                 <p className="mt-0.5 text-sm leading-relaxed text-muted-foreground">{user.bio}</p>
               )}
               <div className="mt-2 flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-muted-foreground">
-                <span className="flex items-center gap-1">
-                  <Mail className="h-3 w-3" />
-                  {user?.email}
+                <span className="flex min-w-0 items-center gap-1">
+                  <Mail className="h-3 w-3 shrink-0" />
+                  <span className="truncate">{user?.email}</span>
                 </span>
                 <span className="flex items-center gap-1">
                   <CalendarDays className="h-3 w-3" />
@@ -119,9 +119,9 @@ export default function UniversityDashboard() {
       </div>
 
       {/* Quick Actions + Recent Theses */}
-      <div className="grid gap-6 lg:grid-cols-5">
+      <div className="grid gap-4 lg:grid-cols-5 lg:gap-6">
         {/* Quick Actions */}
-        <div className="flex flex-col gap-3 lg:col-span-2">
+        <div className="flex min-w-0 flex-col gap-3 lg:col-span-2">
           <h2 className="text-sm font-semibold text-foreground">Quick Actions</h2>
           <Link href="/dashboard/university/theses/new">
             <Card className="cursor-pointer border-dashed transition-colors hover:border-primary/40 hover:bg-primary/[0.02]">
@@ -129,7 +129,7 @@ export default function UniversityDashboard() {
                 <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-primary/10">
                   <Plus className="h-4 w-4 text-primary" />
                 </div>
-                <div className="flex-1">
+                <div className="flex-1 min-w-0">
                   <p className="text-sm font-medium text-foreground">Post a Thesis</p>
                   <p className="text-xs text-muted-foreground">Master or PhD position</p>
                 </div>
@@ -143,7 +143,7 @@ export default function UniversityDashboard() {
                 <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-primary/10">
                   <PenLine className="h-4 w-4 text-primary" />
                 </div>
-                <div className="flex-1">
+                <div className="flex-1 min-w-0">
                   <p className="text-sm font-medium text-foreground">Write a Blog Post</p>
                   <p className="text-xs text-muted-foreground">Share news & insights</p>
                 </div>
@@ -157,7 +157,7 @@ export default function UniversityDashboard() {
                 <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-accent/10">
                   <MessageSquare className="h-4 w-4 text-accent" />
                 </div>
-                <div className="flex-1">
+                <div className="flex-1 min-w-0">
                   <p className="text-sm font-medium text-foreground">My Feedback</p>
                   <p className="text-xs text-muted-foreground">
                     {approvedTestimonial ? "View your feedback" : "Share your experience"}
@@ -170,7 +170,7 @@ export default function UniversityDashboard() {
         </div>
 
         {/* Recent Theses */}
-        <div className="flex flex-col gap-3 lg:col-span-3">
+        <div className="flex min-w-0 flex-col gap-3 lg:col-span-3">
           <div className="flex items-center justify-between">
             <h2 className="text-sm font-semibold text-foreground">Recent Theses</h2>
             <Link href="/dashboard/university/theses">
@@ -189,16 +189,15 @@ export default function UniversityDashboard() {
                       <div className="mt-1 flex items-center gap-2 text-xs text-muted-foreground">
                         <span>{thesis.type === "phd" ? "PhD" : "Master"}</span>
                         <span className="text-border">·</span>
-                        <span>{thesis.subject}</span>
+                        <span className="truncate">{thesis.subject}</span>
                       </div>
                     </div>
                     <Badge
                       variant={thesis.status === "approved" ? "default" : "secondary"}
-                      className={`shrink-0 text-[10px] ${
-                        thesis.status === "approved"
+                      className={`shrink-0 text-[10px] ${thesis.status === "approved"
                           ? "bg-emerald-500/10 text-emerald-700 hover:bg-emerald-500/10"
                           : "bg-amber-500/10 text-amber-700 hover:bg-amber-500/10"
-                      }`}
+                        }`}
                     >
                       {thesis.status === "approved" ? "Approved" : "Pending"}
                     </Badge>

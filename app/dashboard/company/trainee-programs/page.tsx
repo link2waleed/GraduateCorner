@@ -68,14 +68,14 @@ export default function CompanyTraineeProgramsPage() {
       </div>
 
       {/* Filter Tabs */}
-      <div className="mb-6 flex gap-1 rounded-lg border border-border bg-muted/30 p-1">
+      <div className="mb-6 flex gap-1 overflow-x-auto rounded-lg border border-border bg-muted/30 p-1 scrollbar-none">
         {tabs
           .filter((t) => t.key !== "rejected" || counts.rejected > 0)
           .map((tab) => (
             <button
               key={tab.key}
               onClick={() => setActiveTab(tab.key)}
-              className={`flex items-center gap-1.5 rounded-md px-3 py-1.5 text-xs font-medium transition-colors ${
+              className={`flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-md px-3 py-1.5 text-xs font-medium transition-colors ${
                 activeTab === tab.key
                   ? "bg-card text-foreground shadow-sm"
                   : "text-muted-foreground hover:text-foreground"

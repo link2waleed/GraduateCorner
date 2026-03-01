@@ -110,7 +110,7 @@ export default function StudentDashboard() {
       </div>
 
       {/* Quick Actions + Recent Activity */}
-      <div className="grid gap-6 lg:grid-cols-5">
+      <div className="grid gap-4 lg:grid-cols-5 lg:gap-6">
         {/* Quick Actions */}
         <div className="flex flex-col gap-3 lg:col-span-2">
           <h2 className="text-sm font-semibold text-foreground">Quick Actions</h2>
@@ -128,7 +128,7 @@ export default function StudentDashboard() {
               </CardContent>
             </Card>
           </Link>
-          <Link href="/theses">
+          <Link href="/master-thesis">
             <Card className="cursor-pointer transition-colors hover:bg-secondary/50">
               <CardContent className="flex items-center gap-3 p-4">
                 <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-primary/10">

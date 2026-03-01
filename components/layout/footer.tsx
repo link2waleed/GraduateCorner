@@ -3,7 +3,8 @@ import { GraduationCap } from "lucide-react"
 
 const footerLinks = {
   platform: [
-    { href: "/theses", label: "Browse Theses" },
+    { href: "/master-thesis", label: "Master's Theses" },
+    { href: "/phd-positions", label: "PhD Positions" },
     { href: "/trainee-programs", label: "Trainee Programs" },
     { href: "/blog", label: "Blog" },
     { href: "/testimonials", label: "Testimonials" },

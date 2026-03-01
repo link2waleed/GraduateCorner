@@ -22,7 +22,8 @@ import {
 
 const navItems = [
   { href: "/", label: "Home" },
-  { href: "/theses", label: "Theses" },
+  { href: "/phd-positions", label: "PhD Positions" },
+  { href: "/master-thesis", label: "Master's Theses" },
   { href: "/trainee-programs", label: "Trainee Programs" },
   { href: "/blog", label: "Blog" },
   { href: "/about", label: "About" },
@@ -30,7 +31,8 @@ const navItems = [
 
 const mobileNavItems = [
   { href: "/", label: "Home", icon: Home },
-  { href: "/theses", label: "Theses", icon: BookOpen },
+  { href: "/phd-positions", label: "PhD Positions", icon: GraduationCap },
+  { href: "/master-thesis", label: "Master's Theses", icon: BookOpen },
   { href: "/trainee-programs", label: "Trainee Programs", icon: Briefcase },
   { href: "/blog", label: "Blog", icon: Newspaper },
   { href: "/about", label: "About", icon: Info },
@@ -173,7 +175,7 @@ export function Navbar() {
                   <span className="sr-only">Toggle menu</span>
                 </Button>
               </SheetTrigger>
-              <SheetContent side="right" className="w-72 p-0">
+              <SheetContent side="right" className="w-72 p-0 [&>button:last-child]:hidden">
                 <SheetTitle className="sr-only">Navigation menu</SheetTitle>
                 <div className="flex h-full flex-col">
                   {/* Mobile Header */}
@@ -190,12 +192,7 @@ export function Navbar() {
                         Graduate Corner
                       </span>
                     </Link>
-                    <Button
-                      variant="ghost"
-                      size="icon"
-                      className="h-7 w-7 rounded-md text-muted-foreground"
-                      onClick={() => setOpen(false)}
-                    >
+                    <Button variant="ghost" size="icon" className="h-8 w-8 rounded-lg text-muted-foreground" onClick={() => setOpen(false)}>
                       <X className="h-4 w-4" />
                     </Button>
                   </div>

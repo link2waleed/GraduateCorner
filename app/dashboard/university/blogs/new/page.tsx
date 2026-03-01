@@ -71,7 +71,7 @@ export default function NewUniversityBlogPage() {
           <ArrowLeft className="h-3 w-3" />
           Back to My Blogs
         </Link>
-        <h1 className="text-xl font-bold text-foreground">Write a Blog Post</h1>
+        <h1 className="text-lg font-bold text-foreground sm:text-xl">Write a Blog Post</h1>
         <p className="text-sm text-muted-foreground">
           Share news, research highlights, or insights from your university
         </p>
@@ -93,7 +93,7 @@ export default function NewUniversityBlogPage() {
       {/* Form */}
       <form onSubmit={handleSubmit}>
         <Card>
-          <CardContent className="flex flex-col gap-5 p-6">
+          <CardContent className="flex flex-col gap-5 p-4 sm:p-6">
             {/* Title */}
             <div className="flex flex-col gap-2">
               <Label htmlFor="title" className="text-sm font-medium">

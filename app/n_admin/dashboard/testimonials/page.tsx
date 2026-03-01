@@ -66,12 +66,12 @@ export default function AdminTestimonialsPage() {
     <div className="mx-auto max-w-4xl">
       <div className="mb-6 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
         <div>
-          <h1 className="text-xl font-bold text-foreground">Manage Testimonials</h1>
+          <h1 className="text-lg font-bold text-foreground sm:text-xl">Manage Testimonials</h1>
           <p className="text-sm text-muted-foreground">
             View and manage user feedback and testimonials
           </p>
         </div>
-        <div className="flex gap-2">
+        <div className="flex flex-col gap-2 sm:flex-row">
           <Button variant="outline" className="gap-1.5 text-xs" onClick={handleInvite}>
             {copied ? <CheckCircle2 className="h-3.5 w-3.5" /> : <Copy className="h-3.5 w-3.5" />}
             {copied ? "Copied!" : "Invite to Platform"}
@@ -90,9 +90,9 @@ export default function AdminTestimonialsPage() {
             const config = roleConfig[testimonial.role] || { label: testimonial.role, color: "" }
             return (
               <Card key={testimonial.id} className="transition-colors hover:bg-secondary/30">
-                <CardContent className="p-5">
+                <CardContent className="p-4">
                   <div className="flex flex-col gap-3">
-                    <div className="flex items-start justify-between gap-3">
+                    <div className="flex flex-col gap-2 sm:flex-row sm:items-start sm:justify-between sm:gap-3">
                       <div className="flex items-center gap-2">
                         <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-primary text-xs font-bold text-primary-foreground">
                           {testimonial.author.charAt(0)}

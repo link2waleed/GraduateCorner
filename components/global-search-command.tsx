@@ -29,7 +29,8 @@ import { blogPosts } from "@/lib/data/blog-posts"
 
 const pages = [
   { name: "Home", href: "/", icon: Home },
-  { name: "Theses", href: "/theses", icon: BookOpen },
+  { name: "Master's Theses", href: "/master-thesis", icon: BookOpen },
+  { name: "PhD Positions", href: "/phd-positions", icon: GraduationCap },
   { name: "Trainee Programs", href: "/trainee-programs", icon: Briefcase },
   { name: "Blog", href: "/blog", icon: Newspaper },
   { name: "Testimonials", href: "/testimonials", icon: MessageSquare },
@@ -139,12 +140,12 @@ export function GlobalSearchCommand() {
               </CommandItem>
             ))}
             <CommandItem
-              value="View all theses"
-              onSelect={() => runCommand(() => router.push("/theses"))}
+              value="View all opportunities"
+              onSelect={() => runCommand(() => router.push("/master-thesis"))}
               className="gap-3 text-primary"
             >
               <ArrowRight className="h-4 w-4 shrink-0" />
-              <span className="text-sm font-medium">View all theses</span>
+              <span className="text-sm font-medium">View all opportunities</span>
             </CommandItem>
           </CommandGroup>
 

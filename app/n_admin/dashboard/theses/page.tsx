@@ -48,7 +48,7 @@ export default function AdminThesesPage() {
     <div className="mx-auto max-w-4xl">
       <div className="mb-6 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
         <div>
-          <h1 className="text-xl font-bold text-foreground">Manage Theses</h1>
+          <h1 className="text-lg font-bold text-foreground sm:text-xl">Manage Theses</h1>
           <p className="text-sm text-muted-foreground">
             Approve, reject, or remove thesis postings
           </p>
@@ -62,10 +62,10 @@ export default function AdminThesesPage() {
       </div>
 
       {/* Tab Switcher */}
-      <div className="mb-5 flex items-center gap-1 rounded-lg border border-border bg-muted/40 p-1">
+      <div className="mb-5 flex items-center gap-1 overflow-x-auto rounded-lg border border-border bg-muted/40 p-1 scrollbar-none">
         <button
           onClick={() => setActiveTab("approved")}
-          className={`flex flex-1 items-center justify-center gap-1.5 rounded-md px-3 py-2 text-xs font-medium transition-all ${
+          className={`flex shrink-0 flex-1 items-center justify-center gap-1.5 whitespace-nowrap rounded-md px-3 py-2 text-xs font-medium transition-all ${
             activeTab === "approved"
               ? "bg-background text-foreground shadow-sm"
               : "text-muted-foreground hover:text-foreground"
@@ -83,14 +83,15 @@ export default function AdminThesesPage() {
         </button>
         <button
           onClick={() => setActiveTab("pending")}
-          className={`flex flex-1 items-center justify-center gap-1.5 rounded-md px-3 py-2 text-xs font-medium transition-all ${
+          className={`flex shrink-0 flex-1 items-center justify-center gap-1.5 whitespace-nowrap rounded-md px-3 py-2 text-xs font-medium transition-all ${
             activeTab === "pending"
               ? "bg-background text-foreground shadow-sm"
               : "text-muted-foreground hover:text-foreground"
           }`}
         >
           <Clock className="h-3.5 w-3.5" />
-          Waiting for Approval
+          <span className="hidden sm:inline">Waiting for Approval</span>
+          <span className="sm:hidden">Pending</span>
           {pending.length > 0 && (
             <span className={`rounded-full px-1.5 py-0.5 text-[10px] font-semibold ${
               activeTab === "pending"
@@ -110,7 +111,7 @@ export default function AdminThesesPage() {
             <div className="flex flex-col gap-3">
               {approved.map((thesis) => (
                 <Card key={thesis.id} className="transition-colors hover:bg-secondary/30">
-                  <CardContent className="p-5">
+                  <CardContent className="p-4">
                     <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
                       <div className="flex-1 min-w-0">
                         <h3 className="text-sm font-semibold text-foreground leading-snug">
@@ -176,7 +177,7 @@ export default function AdminThesesPage() {
             <div className="flex flex-col gap-3">
               {pending.map((thesis) => (
                 <Card key={thesis.id} className="border-amber-200/50 bg-amber-50/10">
-                  <CardContent className="p-5">
+                  <CardContent className="p-4">
                     <div className="flex flex-col gap-3">
                       <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
                         <div className="flex-1 min-w-0">

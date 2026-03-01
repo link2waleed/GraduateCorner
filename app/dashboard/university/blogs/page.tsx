@@ -46,7 +46,7 @@ export default function UniversityBlogsPage() {
       {/* Header */}
       <div className="mb-6 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
         <div>
-          <h1 className="text-xl font-bold text-foreground">My Blog Posts</h1>
+          <h1 className="text-lg font-bold text-foreground sm:text-xl">My Blog Posts</h1>
           <p className="text-sm text-muted-foreground">
             Manage and track your blog submissions
           </p>
@@ -60,14 +60,14 @@ export default function UniversityBlogsPage() {
       </div>
 
       {/* Filter Tabs */}
-      <div className="mb-6 flex gap-1 rounded-lg border border-border bg-muted/30 p-1">
+      <div className="mb-6 flex gap-1 overflow-x-auto rounded-lg border border-border bg-muted/30 p-1 scrollbar-none">
         {tabs
           .filter((t) => t.key !== "rejected" || counts.rejected > 0)
           .map((tab) => (
             <button
               key={tab.key}
               onClick={() => setActiveTab(tab.key)}
-              className={`flex items-center gap-1.5 rounded-md px-3 py-1.5 text-xs font-medium transition-colors ${
+              className={`flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-md px-3 py-1.5 text-xs font-medium transition-colors ${
                 activeTab === tab.key
                   ? "bg-card text-foreground shadow-sm"
                   : "text-muted-foreground hover:text-foreground"
@@ -93,7 +93,7 @@ export default function UniversityBlogsPage() {
         <div className="flex flex-col gap-3">
           {filtered.map((post) => (
             <Card key={post.id} className="transition-colors hover:bg-secondary/30">
-              <CardContent className="p-5">
+              <CardContent className="p-4">
                 <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
                   <div className="flex-1 min-w-0">
                     <h3 className="text-sm font-semibold text-foreground leading-snug">
@@ -107,8 +107,8 @@ export default function UniversityBlogsPage() {
                         {post.category}
                       </Badge>
                       <span>{post.readTime}</span>
-                      <span className="text-border">·</span>
-                      <span>
+                      <span className="hidden text-border sm:inline">·</span>
+                      <span className="hidden sm:inline">
                         {new Date(post.createdAt).toLocaleDateString("en-GB", {
                           day: "numeric",
                           month: "short",
@@ -137,7 +137,7 @@ export default function UniversityBlogsPage() {
                       {post.status === "approved"
                         ? "Published"
                         : post.status === "pending"
-                          ? "Pending Review"
+                          ? <><span className="hidden sm:inline">Pending Review</span><span className="sm:hidden">Pending</span></>
                           : "Rejected"}
                     </Badge>
                     {post.status === "approved" && (
@@ -156,7 +156,7 @@ export default function UniversityBlogsPage() {
         </div>
       ) : (
         <Card>
-          <CardContent className="flex flex-col items-center justify-center py-16 text-center">
+          <CardContent className="flex flex-col items-center justify-center py-10 text-center sm:py-16">
             <FileText className="mb-3 h-12 w-12 text-muted-foreground/30" />
             <h3 className="mb-1 text-base font-semibold text-foreground">
               {activeTab === "all" ? "No blog posts yet" : `No ${activeTab} posts`}

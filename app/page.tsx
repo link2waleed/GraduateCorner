@@ -31,7 +31,12 @@ const stats = [
 ]
 
 export default function HomePage() {
-  const featuredTheses = theses.filter((t) => t.status === "approved").slice(0, 3)
+  const featuredMasterTheses = theses
+    .filter((t) => t.status === "approved" && t.type === "master")
+    .slice(0, 3)
+  const featuredPhDPositions = theses
+    .filter((t) => t.status === "approved" && t.type === "phd")
+    .slice(0, 3)
   const featuredPrograms = traineePrograms.filter((p) => p.status === "approved").slice(0, 3)
   const latestPosts = blogPosts.filter((p) => p.status === "approved").slice(0, 3)
   const approvedTestimonials = testimonials.filter((t) => t.status === "approved").slice(0, 3)
@@ -67,13 +72,22 @@ export default function HomePage() {
               </Button>
             </div>
             <div className="mt-6 flex flex-wrap items-center justify-center gap-3">
-              <Link href="/theses">
+              <Link href="/master-thesis">
                 <Button
                   variant="outline"
                   className="gap-2 border-primary-foreground/30 bg-transparent text-primary-foreground hover:bg-primary-foreground/10 hover:text-primary-foreground"
                 >
                   <BookOpen className="h-4 w-4" />
-                  Browse Theses
+                  Master's Theses
+                </Button>
+              </Link>
+              <Link href="/phd-positions">
+                <Button
+                  variant="outline"
+                  className="gap-2 border-primary-foreground/30 bg-transparent text-primary-foreground hover:bg-primary-foreground/10 hover:text-primary-foreground"
+                >
+                  <GraduationCap className="h-4 w-4" />
+                  PhD Positions
                 </Button>
               </Link>
               <Link href="/trainee-programs">
@@ -103,31 +117,66 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* Featured Theses */}
+      {/* PhD Positions */}
       <section className="px-4 py-16 lg:py-20">
         <div className="mx-auto max-w-7xl">
           <div className="mb-10 flex items-end justify-between">
             <div>
-              <h2 className="mb-2 text-2xl font-bold text-foreground lg:text-3xl">Featured Theses</h2>
+              <h2 className="mb-2 text-2xl font-bold text-foreground lg:text-3xl">
+                PhD Positions
+              </h2>
               <p className="text-muted-foreground">
-                Explore the latest master and PhD thesis opportunities
+                Find PhD positions and doctoral opportunities from top institutions
               </p>
             </div>
-            <Link href="/theses" className="hidden md:block">
+            <Link href="/phd-positions" className="hidden md:block">
               <Button variant="ghost" className="gap-2 text-primary">
                 View All <ArrowRight className="h-4 w-4" />
               </Button>
             </Link>
           </div>
           <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-            {featuredTheses.map((thesis) => (
+            {featuredPhDPositions.map((thesis) => (
               <ThesisCard key={thesis.id} thesis={thesis} />
             ))}
           </div>
           <div className="mt-6 text-center md:hidden">
-            <Link href="/theses">
+            <Link href="/phd-positions">
               <Button variant="outline" className="gap-2">
-                View All Theses <ArrowRight className="h-4 w-4" />
+                View All <ArrowRight className="h-4 w-4" />
+              </Button>
+            </Link>
+          </div>
+        </div>
+      </section>
+
+      {/* Master's Theses Positions */}
+      <section className="bg-secondary/50 px-4 py-16 lg:py-20">
+        <div className="mx-auto max-w-7xl">
+          <div className="mb-10 flex items-end justify-between">
+            <div>
+              <h2 className="mb-2 text-2xl font-bold text-foreground lg:text-3xl">
+                Master's Theses Positions
+              </h2>
+              <p className="text-muted-foreground">
+                Discover master's theses opportunities from leading universities
+              </p>
+            </div>
+            <Link href="/master-thesis" className="hidden md:block">
+              <Button variant="ghost" className="gap-2 text-primary">
+                View All <ArrowRight className="h-4 w-4" />
+              </Button>
+            </Link>
+          </div>
+          <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+            {featuredMasterTheses.map((thesis) => (
+              <ThesisCard key={thesis.id} thesis={thesis} />
+            ))}
+          </div>
+          <div className="mt-6 text-center md:hidden">
+            <Link href="/master-thesis">
+              <Button variant="outline" className="gap-2">
+                View All <ArrowRight className="h-4 w-4" />
               </Button>
             </Link>
           </div>
@@ -135,7 +184,7 @@ export default function HomePage() {
       </section>
 
       {/* Featured Trainee Programs */}
-      <section className="bg-secondary/50 px-4 py-16 lg:py-20">
+      <section className="px-4 py-16 lg:py-20">
         <div className="mx-auto max-w-7xl">
           <div className="mb-10 flex items-end justify-between">
             <div>
@@ -168,7 +217,7 @@ export default function HomePage() {
       </section>
 
       {/* Blog Highlights */}
-      <section className="px-4 py-16 lg:py-20">
+      <section className="bg-secondary/50 px-4 py-16 lg:py-20">
         <div className="mx-auto max-w-7xl">
           <div className="mb-10 flex items-end justify-between">
             <div>
@@ -192,7 +241,7 @@ export default function HomePage() {
       </section>
 
       {/* Testimonials */}
-      <section className="bg-secondary/50 px-4 py-16 lg:py-20">
+      <section className="px-4 py-16 lg:py-20">
         <div className="mx-auto max-w-7xl">
           <div className="mb-10 text-center">
             <h2 className="mb-2 text-2xl font-bold text-foreground lg:text-3xl">

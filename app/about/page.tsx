@@ -139,7 +139,7 @@ export default function AboutPage() {
             <Link href="/register">
               <Button size="lg">Create Free Account</Button>
             </Link>
-            <Link href="/theses">
+            <Link href="/master-thesis">
               <Button size="lg" variant="outline">
                 Browse Opportunities
               </Button>
